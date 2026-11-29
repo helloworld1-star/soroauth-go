@@ -101,9 +101,6 @@ Advisory: ci / spellcheck and release proofs
 	scripts/verify-release.sh --repo <repo> --dir release-assets --tamper-demo
 endef
 
-changelog-check:
-	go run ./scripts/changelog-check/main.go CHANGELOG.md
-
 # The default target runs exactly what a pull request has to pass before the
 # golden-vector drift check, which needs Node and the network.
 all: fmt vet test
@@ -150,6 +147,7 @@ help:
 	@echo "  make openapi-check fail if the generated client drifted, then run the conformance check"
 	@echo "  make action-test   build the CLI image and test the composite action (needs docker and jq)"
 	@echo "  make freighter-check  check the Freighter example's logic without a browser"
+	@echo "  make changelog-check  fail if a feat/fix commit has no matching Unreleased entry"
 	@echo "  make clean         remove $(BIN_DIR)/ and build output"
 	@$(MAKE) --no-print-directory -s check-index
 
